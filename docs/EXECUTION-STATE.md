@@ -1,14 +1,20 @@
 # حالة تنفيذ الأكواد — تُحدَّث مع كل مرحلة
 
 - Repo: https://github.com/yvfdg55/ai-ecommerce-store (خاص)، الفرع main
-- آخر لجان مرفوعة ومُتحقق منها: phase-3 df0583b (منصة)، phase-4 ce8ab67 (حسابات 21 اختبارًا)، phase-5 c66f143 (كتالوج/مخزون 31)، phase-6 25186ec (سلة/طلبات 40)، phase-7 fb86b38 (مدفوعات 48 اختبارًا)، phase-8 04ba701 (وحدات مساندة 67 اختبارًا)، phase-9 (ذكاء اصطناعي 81 اختبارًا — هذه اللجنة)
-- بيئة: .venv بـDjango 5.1.15/DRF/Celery/Redis client/psycopg/pytest/factory/argon2/ruff/Pillow؛ backend-requirements.txt في الجذر مُجمّع من pip freeze
-- إعدادات: AUTH_USER_MODEL=accounts.User؛ شرط _USE_LOCAL_SQLITE يوحد SQLite+LocMem+Eager+تخفيف throttle الاختبار فقط؛ مفتاح الإنتاج مطلوب خارج التطوير/الاختبار
-- مكتمل: core، accounts، catalog+inventory، cart+orders، payments (محول Mock + Webhook HMAC)، CI + Docker/Compose (YAML مُتحقق، Docker غير متاح للبناء)
-- مكتمل في phase-8: الوحدات المساندة الست (shipping, reviews, notifications, marketing, analytics, adminops)
-- مكتمل في phase-9: ai_engine الدرجة 1 القواعدية — توصيات وبحث ذكي ومساعد RAG مقيد بالمصادر (محول Mock في integrations/ai_providers)، مشاعر وRFM وتنبؤ مبيعات/مخزون وإشارة احتيال قواعدية، سجل قرارات SEC-AI-07، مسودات مستوى 1 بمراجعة بشرية، مفتاح إيقاف لكل مهمة، منع مستوى 3 بقيد قاعدة بيانات + رفض كودي، سقوط آمن للبدائل القواعدية؛ 14 اختبارًا جديدًا
-- متبقٍّ: frontend React TS (هيكل المستخدم في docs)، اختبارات أعطال/تصليب، تجربة Docker/Postgres فعلية عند التوفر، ربط مزود LLM حقيقي عند اعتماد D-10
-- دروس مُتحقق منها: فحص وجود Webhook مسبقًا؛ ruff قبل pytest؛ لا PII في الاستجابات العامة؛ تعويض القوالب آمنًا؛ تطبيع عربي بسيط (أل التعريف) في استرجاع المساعد؛ توحيد أسماء معاملات الخدمات والعروض يمنع 500
-- قرارات D-01..D-18 معلقة؛ الافتراضات الموثقة: بائع واحد، منتجات مادية، مزود دفع تجريبي خلف محول، شحن يدوي، SQLite اختبار/Postgres إنتاج
-- تقارير المراحل في docs/phase-reports/03..09
-- مهمة مهارة /skill-creator مطلوبة من المستخدم سابقًا ولم تُسلَّم بعد — بعد اكتمال الأكواد
+- آخر لجان مرفوعة ومُتحقق منها: phase-3 df0583b، phase-4 ce8ab67 (21)، phase-5 c66f143 (31)، phase-6 25186ec (40)، phase-7 fb86b38 (48)، phase-8 04ba701 (وحدات مساندة 67)، phase-9 13a6b90 (ذكاء اصطناعي 81 اختبارًا) — كلها على origin/main متزامنة
+- بيئة: Python 3.12.3، Django 5.1.15، DRF 3.15.2، Celery 5.7، SQLite للاختبارات، Node 22.23.4/npm 10.9.9؛ .venv في جذر المشروع؛ backend-requirements.txt في الجذر
+- إعدادات: AUTH_USER_MODEL=accounts.User؛ _USE_LOCAL_SQLITE يوحد SQLite+LocMem+Eager في الاختبار؛ مفتاح الإنتاج مطلوب خارج التطوير/الاختبار (DJANGO_DEBUG=1 USE_SQLITE=1 للتشغيل المحلي)
+- مكتمل ومرفوع: core، accounts، catalog+inventory، cart+orders، payments (Mock+HMAC webhook)، shipping/reviews/notifications/marketing/analytics/adminops، ai_engine الدرجة1 (توصيات/بحث/مساعد RAG مقيد/سجل قرارات/مفتاح إيقاف/مسودات مستوى1/منع مستوى3 بقيد DB) + integrations/ai_providers/base.py عقد مزود موحد ومزود Mock حتمي
+- تقارير المراحل في docs/phase-reports/03..09؛ آخر اختبار كامل موثق: ruff نظيف + manage.py check نظيف + pytest 81 ناجحة
+- جارٍ الآن (غير مرفوع): frontend React/TypeScript — مجلد frontend/ فارغ حتى الآن، وثيقة docs/11-frontend-architecture.md مقروءة جزئيًا (تقنيات: React+TS صارم بلا any واسع، Vite، React Router، TanStack Query لحالة الخادم، RHF+Zod، Tailwind بـTokens مركزية، Zustand عند الحاجة فقط؛ هيكل المستخدم: app/router+providers، components common/layout/products/forms، features authentication/catalog/search/cart/checkout/orders/recommendations/ai-assistant، admin، hooks، services، store، types، i18n، styles، tests)
+- عقود API الموثقة: accounts (Register/Login/Refresh/User(id,email,full_name,phone,is_active,date_joined,email_verified_at,roles)/Address)، catalog (categories/، products/، products/create/، products/<int:pk>/، products/<int>/variants/؛ ProductSerializer، VariantPublic(id,sku,name,option_values,price,compare_at_price,is_active,available))، cart (GET ""، POST items/، POST items/<int:variant_id>/quantity/؛ Cart(id,items,subtotal,items_count,updated_at)، CartItem(id,variant,sku,product_name,unit_price,quantity,line_total))، orders (POST "" إنشاء، GET mine/، GET <uuid:pk>/، cancel/، transition/، history/؛ OrderItem(id,product_name_snapshot,variant_sku_snapshot,unit_price,quantity,line_total))، payments/shipping/reviews/notifications/marketing/analytics/adminops/ai كلها تحت /api/v1/ كما في config/urls.py؛ CORS_ALLOWED_ORIGINS افتراضي http://localhost:5173
+- متبقٍّ بعد الواجهة: تصليب واختبارات أعطال، تجربة Docker/Postgres فعلية عند التوفر، ربط مزود LLM حقيقي عند اعتماد D-10، تسليم مهارة /skill-creator المعلقة
+- دروس: ruff format+check قبل pytest؛ لا PII في الاستجابات العامة؛ AI لا يكتب في جداول النواة أبدًا (SEC-AI-02/03/09)
+
+## تحديث المرحلة 10 — واجهة React/TypeScript (مكتملة ومختبَرة، بانتظار لجنة الرفع)
+
+- `frontend/`: React 18 + TypeScript strict كامل (بلا `any`، `exactOptionalPropertyTypes`، `noUncheckedIndexedAccess`) + Vite 6 + React Router 6 + TanStack Query 5 + RHF/Zod + Tailwind 3 (Tokens مركزية) + Zustand (جلسة فقط).
+- الهيكل الكامل كما اعتمده المالك: app/router+providers، components common/layout/products/forms، features authentication/catalog/search/cart/checkout/orders/ai-assistant (+ recommendations عبر ai/recommendations)، admin (Lazy منفصل الحزمة — تحقق بالبناء: AdminPage 15KB منفصلة)، hooks، services (http مركزي + api مجالات)، store، types (مطابقة لمسلسلات الخلفية حرفيًا)، i18n (ar/en + RTL/LTR + Intl)، styles، tests.
+- ضوابط منفذة: عميل مركزي بمهلة وتصنيف أخطاء وإعادة محاولة GET فقط (تراجع+Jitter)؛ Idempotency للطلب والدفع؛ لا نجاح بصري قبل تأكيد خادمي؛ مساعد بشارة grounded بلا أزرار تنفيذ؛ بحث ذكي بسقوط آمن للتقليدي؛ صلاحيات بصرية فقط والخادم يقرر (403 صريح)؛ حالات Loading/Empty/Error/Timeout/Unauthorized؛ توكنات في sessionStorage.
+- فحوص فعلية مشغّلة: `npm run typecheck` ناجح، `npm run lint` ناجح (0/0)، `npm test` ‏14 ناجحة (Vitest+RTL)، `npm run build` ناجح (رئيسية gzip ‏114KB + إدارة 15KB). الخلفية لم تُمس: ruff نظيف، `DJANGO_DEBUG=1 USE_SQLITE=1 manage.py check` نظيف، pytest ‏81 ناجحة.
+- تقرير: `docs/phase-reports/10-frontend-phase-report.md`. متبقٍّ: تصليب وتشغيل متكامل حقيقي + Playwright، ترقيم منتجات عند النمو، صور منتجات عند توفرها خادميًا، واجهة كوبون، SSR لاحقًا، مهارة /skill-creator.

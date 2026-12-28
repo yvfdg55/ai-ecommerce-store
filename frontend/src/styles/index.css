@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * أساسيات الوصول (WCAG 2.2 AA):
+ * - تركيز واضح دائمًا، تباين AA في الألوان المعرّفة مركزيًا.
+ * - الخصائص المنطقية (start/end) تُستخدم في Tailwind عبر ms/me/ps/pe
+ *   لتنعكس تلقائيًا مع RTL/LTR دون قيم فيزيائية.
+ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-slate-50 text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #0f766e;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
