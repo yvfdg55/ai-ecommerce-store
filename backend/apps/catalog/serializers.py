@@ -81,6 +81,11 @@ class ProductCreateSerializer(serializers.Serializer):
     attributes = serializers.DictField(required=False, default=dict)
 
 
+class ProductUpdateSerializer(ProductCreateSerializer):
+    name = serializers.CharField(max_length=200, required=False)
+    slug = serializers.SlugField(max_length=220, required=False, allow_blank=True)
+
+
 class VariantCreateSerializer(serializers.Serializer):
     sku = serializers.CharField(max_length=64)
     price = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=Decimal("0"))

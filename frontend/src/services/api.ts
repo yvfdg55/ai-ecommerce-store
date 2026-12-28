@@ -101,11 +101,16 @@ export const catalogService = {
     const suffix = query.toString() ? `?${query.toString()}` : "";
     return apiRequest<Product[]>(`/catalog/products/${suffix}`);
   },
+  adminProducts: (ctx: AuthContext) => apiRequest<Product[]>("/catalog/products/manage/", auth(ctx)),
   product: (id: number) => apiRequest<Product>(`/catalog/products/${id}/`),
   createCategory: (ctx: AuthContext, input: { name: string; slug?: string; description?: string; sort_order?: number }) =>
     apiRequest<Category>("/catalog/categories/", { method: "POST", body: input, ...auth(ctx) }),
   createProduct: (ctx: AuthContext, input: Record<string, unknown>) =>
     apiRequest<Product>("/catalog/products/create/", { method: "POST", body: input, ...auth(ctx) }),
+  updateProduct: (ctx: AuthContext, id: number, input: Record<string, unknown>) =>
+    apiRequest<Product>(`/catalog/products/${id}/`, { method: "PATCH", body: input, ...auth(ctx) }),
+  deleteProduct: (ctx: AuthContext, id: number) =>
+    apiRequest<null>(`/catalog/products/${id}/`, { method: "DELETE", ...auth(ctx) }),
   createVariant: (ctx: AuthContext, productId: number, input: Record<string, unknown>) =>
     apiRequest<Variant>(`/catalog/products/${productId}/variants/`, { method: "POST", body: input, ...auth(ctx) }),
 };
@@ -185,6 +190,10 @@ export const marketingService = {
   campaigns: (ctx: AuthContext) => apiRequest<Campaign[]>("/marketing/campaigns/", auth(ctx)),
   createCampaign: (ctx: AuthContext, input: Record<string, unknown>) =>
     apiRequest<Campaign>("/marketing/campaigns/", { method: "POST", body: input, ...auth(ctx) }),
+  updateCampaign: (ctx: AuthContext, id: number, input: Record<string, unknown>) =>
+    apiRequest<Campaign>(`/marketing/campaigns/${id}/`, { method: "PATCH", body: input, ...auth(ctx) }),
+  deleteCampaign: (ctx: AuthContext, id: number) =>
+    apiRequest<null>(`/marketing/campaigns/${id}/`, { method: "DELETE", ...auth(ctx) }),
   validateCoupon: (ctx: AuthContext, code: string, subtotal: string) =>
     apiRequest<CouponValidation>("/marketing/coupons/validate/", {
       method: "POST",
