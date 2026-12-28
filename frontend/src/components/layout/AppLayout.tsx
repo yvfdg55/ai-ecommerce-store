@@ -62,10 +62,11 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       >
         {t("nav.products")}
       </a>
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-surface shadow-sm">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2">
-          <Link to="/" className="me-2 text-lg font-bold text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg px-1">
-            {t("app.name")}
+      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-3">
+          <Link to="/" className="me-2 flex items-center gap-2 rounded-xl px-1 text-lg font-bold text-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-xl bg-brand text-lg font-black text-white shadow-sm">س</span>
+            <span>{t("app.name")}</span>
           </Link>
 
           <nav aria-label={t("app.name")} className="hidden items-center gap-1 lg:flex">
@@ -82,7 +83,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t("products.searchPlaceholder")}
-              className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand-light"
+              className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 shadow-inner transition placeholder:text-slate-400 focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-light"
             />
           </form>
 
@@ -91,13 +92,13 @@ export function AppLayout({ children }: { children?: ReactNode }) {
               type="button"
               onClick={toggleLocale}
               aria-label={t("nav.locale")}
-              className="min-h-11 rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              className="min-h-11 rounded-xl px-3 py-2 text-sm font-bold text-ink transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             >
               {locale === "ar" ? "EN" : "ع"}
             </button>
-            <NavLink to="/cart" className={navLinkClass} aria-label={`${t("nav.cart")} (${itemsCount})`}>
+            <NavLink to="/cart" className={(state) => `${navLinkClass(state)} bg-brand-dark text-white hover:bg-brand`} aria-label={`${t("nav.cart")} (${itemsCount})`}>
               {t("nav.cart")}
-              <span aria-hidden="true" className="ms-1 rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">
+              <span aria-hidden="true" className="ms-1 rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold text-white">
                 {itemsCount}
               </span>
             </NavLink>

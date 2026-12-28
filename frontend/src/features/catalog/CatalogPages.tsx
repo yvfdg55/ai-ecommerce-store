@@ -28,13 +28,18 @@ export function HomePage() {
   });
 
   return (
-    <div className="space-y-10">
-      <section className="rounded-2xl bg-brand-dark px-6 py-10 text-white">
-        <h1 className="text-2xl font-bold md:text-3xl">{t("home.hero.title")}</h1>
-        <p className="mt-3 max-w-2xl text-brand-light">{t("home.hero.subtitle")}</p>
+    <div className="space-y-12">
+      <section className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand-dark via-slate-900 to-brand px-6 py-12 text-white shadow-2xl shadow-brand/10 md:px-10 md:py-16">
+        <div aria-hidden="true" className="absolute -end-16 -top-20 h-64 w-64 rounded-full bg-brand-light/20 blur-3xl" />
+        <div aria-hidden="true" className="absolute -bottom-24 start-1/3 h-64 w-64 rounded-full bg-cyan-300/10 blur-3xl" />
+        <div className="relative max-w-3xl">
+          <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-bold text-brand-light">AI E-COMMERCE</span>
+          <h1 className="mt-5 text-3xl font-black leading-tight md:text-5xl">{t("home.hero.title")}</h1>
+          <p className="mt-4 max-w-2xl text-base leading-8 text-slate-200 md:text-lg">{t("home.hero.subtitle")}</p>
+        </div>
         <Link
           to="/products"
-          className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-2.5 font-medium text-brand-dark hover:bg-brand-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="relative mt-8 inline-flex min-h-12 items-center rounded-xl bg-white px-6 py-3 font-bold text-brand-dark shadow-lg transition hover:-translate-y-0.5 hover:bg-brand-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {t("home.browse")}
         </Link>
@@ -215,7 +220,9 @@ function ReviewsSection({ product }: { product: Product }) {
       ) : reviewsQuery.data && reviewsQuery.data.count > 0 ? (
         <div className="mt-4 space-y-3">
           <p className="text-sm text-muted">
-            {reviewsQuery.data.average ? formatMoney(reviewsQuery.data.average, locale) : "—"} · {reviewsQuery.data.count}
+            <span className="text-warning" aria-label={`${t("reviews.rating")}: ${reviewsQuery.data.average}/5`}>
+              {"★".repeat(Math.round(Number(reviewsQuery.data.average)))}{"☆".repeat(5 - Math.round(Number(reviewsQuery.data.average)))}
+            </span>{" "}{reviewsQuery.data.average}/5 · {reviewsQuery.data.count}
           </p>
           <ul className="space-y-3">
             {reviewsQuery.data.results.map((review: Review) => (

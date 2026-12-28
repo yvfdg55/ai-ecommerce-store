@@ -31,28 +31,29 @@ export function ProductCard({ product }: { product: Product }) {
   const inStock = totalAvailable(product) > 0;
 
   return (
-    <article className="flex flex-col rounded-xl border border-slate-200 bg-surface p-4 shadow-sm transition hover:shadow-md">
-      <Link to={`/products/${product.id}`} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg">
-        <h3 className="line-clamp-2 min-h-12 font-semibold text-ink">{product.name}</h3>
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl">
+      <Link to={`/products/${product.id}`} className="focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+        <div className="relative grid h-32 place-items-center bg-gradient-to-br from-brand-light via-white to-slate-100 text-4xl font-black text-brand/25 transition group-hover:from-brand group-hover:to-brand-dark group-hover:text-white/30">
+          <span aria-hidden="true">{product.name.trim().charAt(0).toUpperCase()}</span>
+          <span className={`absolute end-3 top-3 rounded-full px-2.5 py-1 text-[11px] font-bold ${inStock ? "bg-white/90 text-success" : "bg-red-100 text-danger"}`}>
+            {inStock ? t("products.inStock") : t("products.outOfStock")}
+          </span>
+        </div>
+        <div className="p-4 pb-0">
+          <h3 className="line-clamp-2 min-h-12 font-semibold text-ink">{product.name}</h3>
+        </div>
       </Link>
       {product.short_description ? (
-        <p className="mt-1 line-clamp-2 text-sm text-muted">{product.short_description}</p>
+        <p className="px-4 pt-1 text-sm leading-6 text-muted line-clamp-2">{product.short_description}</p>
       ) : null}
-      <div className="mt-3 flex items-center justify-between gap-2">
-        <span className="font-bold text-brand-dark" aria-label={t("common.price")}>
+      <div className="mt-auto flex items-center justify-between gap-2 px-4 pt-4">
+        <span className="text-lg font-black text-brand-dark" aria-label={t("common.price")}>
           {price ? formatMoney(price, locale) : "—"}
-        </span>
-        <span
-          className={`rounded-full px-2 py-1 text-xs font-medium ${
-            inStock ? "bg-green-100 text-success" : "bg-red-100 text-danger"
-          }`}
-        >
-          {inStock ? t("products.inStock") : t("products.outOfStock")}
         </span>
       </div>
       <Link
         to={`/products/${product.id}`}
-        className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg border border-brand px-4 py-2 font-medium text-brand-dark hover:bg-brand-light focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        className="mx-4 mb-4 mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-slate-100 px-4 py-2 font-bold text-brand-dark transition hover:bg-brand-light focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       >
         {t("products.details")}
       </Link>
