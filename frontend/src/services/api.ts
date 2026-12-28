@@ -184,7 +184,8 @@ export const aiService = {
   },
   search: (ctx: AuthContext, q: string, limit = 12) => {
     const query = new URLSearchParams({ q, limit: String(limit) });
-    return apiRequest<SemanticSearchResult>(`/ai/search/?${query.toString()}`, auth(ctx));
+    // البحث الذكي يملك سقوطًا آمنًا للبحث التقليدي؛ لا نؤخره بإعادة محاولات GET.
+    return apiRequest<SemanticSearchResult>(`/ai/search/?${query.toString()}`, { ...auth(ctx), retryable: false });
   },
   assistant: (ctx: AuthContext, question: string) =>
     apiRequest<AssistantResult>("/ai/assistant/", { method: "POST", body: { question }, ...auth(ctx) }),
