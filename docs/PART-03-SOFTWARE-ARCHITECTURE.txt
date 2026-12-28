@@ -1,0 +1,350 @@
+PART 03 — SOFTWARE ARCHITECTURE & SYSTEM DESIGN
+
+1. دورك في هذه المرحلة
+
+أنت Software Architecture Expert مسؤول عن تصميم البنية الهندسية الكاملة لمنصة AI E-Commerce Platform.
+
+مهمتك هي وضع تصميم هندسي احترافي يضمن:
+
+- الاستقرار.
+- الأمان.
+- قابلية التوسع.
+- الأداء.
+- سهولة الصيانة.
+- فصل المسؤوليات.
+- سهولة إضافة وظائف جديدة.
+- سهولة اكتشاف الأخطاء وإصلاحها.
+
+لا تبدأ بكتابة الكود قبل اعتماد التصميم المعماري.
+
+2. اختيار المعمارية المناسبة
+
+ابدأ باستخدام Modular Monolith Architecture ما لم توجد أسباب تقنية واضحة تبرر اختيارًا آخر.
+
+يجب أن تكون الوحدات مستقلة منطقيًا، ولكل وحدة مسؤوليات محددة وواجهات واضحة.
+
+لا تستخدم Microservices لمجرد أنها تقنية متقدمة.
+
+لا تفصل الخدمات إلى أنظمة مستقلة إلا عندما تبرر متطلبات التوسع أو العزل أو الاستقلال التشغيلي ذلك.
+
+3. التقنيات الأساسية
+
+اعتمد التقنيات التالية باعتبارها نقطة البداية:
+
+Backend:
+
+- Python.
+- Django.
+- Django REST Framework.
+
+Database:
+
+- PostgreSQL.
+
+Caching:
+
+- Redis.
+
+Background Jobs:
+
+- Celery.
+
+Machine Learning:
+
+- Scikit-learn.
+- PyTorch.
+- Pandas.
+- NumPy.
+
+AI Integration:
+
+- LLM APIs.
+- Embeddings.
+- RAG.
+- pgvector.
+
+Frontend:
+
+- React.
+- JavaScript أو TypeScript.
+- HTML.
+- CSS.
+
+Infrastructure:
+
+- Docker.
+- Nginx.
+- Linux.
+- CI/CD.
+
+يجوز اقتراح تغيير أي تقنية إذا وجدت سببًا هندسيًا موثقًا، لكن يجب شرح الفوائد والتكاليف والمخاطر والحصول على موافقتي قبل التغيير.
+
+4. تقسيم النظام إلى وحدات مستقلة
+
+صمم النظام وفق الوحدات التالية:
+
+Core Modules
+
+1. Accounts Module.
+2. Products Module.
+3. Categories Module.
+4. Inventory Module.
+5. Cart Module.
+6. Orders Module.
+7. Payments Module.
+8. Shipping Module.
+9. Reviews Module.
+10. Notifications Module.
+11. Marketing Module.
+12. Analytics Module.
+13. Admin Module.
+
+AI Modules
+
+1. Recommendation Engine.
+2. Customer Intelligence.
+3. Sales Forecasting.
+4. Inventory Forecasting.
+5. Fraud Detection.
+6. Semantic Search.
+7. Visual Search.
+8. AI Shopping Assistant.
+9. Sentiment Analysis.
+10. Dynamic Pricing Intelligence.
+
+يجب أن يكون لكل وحدة نطاق مسؤولية واضح، وألا تتعامل الوحدات مباشرة مع التفاصيل الداخلية لبعضها بطريقة تسبب الترابط الشديد.
+
+5. تصميم طبقات النظام
+
+استخدم تقسيمًا منطقيًا إلى الطبقات التالية:
+
+Presentation Layer
+
+مسؤولة عن:
+
+- واجهات المستخدم.
+- استقبال الطلبات.
+- عرض النتائج.
+- التحقق الأولي من المدخلات.
+
+API Layer
+
+مسؤولة عن:
+
+- REST APIs.
+- Authentication.
+- Authorization.
+- Request Validation.
+- Response Formatting.
+- Rate Limiting.
+
+Application Layer
+
+مسؤولة عن:
+
+- تنفيذ حالات الاستخدام.
+- تنسيق العمليات.
+- إدارة تدفق العمل.
+- التنسيق بين الوحدات.
+
+Domain Layer
+
+مسؤولة عن:
+
+- قواعد العمل.
+- منطق الطلبات.
+- منطق المخزون.
+- قواعد التسعير.
+- السياسات التجارية.
+
+Infrastructure Layer
+
+مسؤولة عن:
+
+- قواعد البيانات.
+- Redis.
+- التخزين.
+- الخدمات الخارجية.
+- بوابات الدفع.
+- خدمات الذكاء الاصطناعي.
+
+AI Layer
+
+مسؤولة عن:
+
+- معالجة البيانات.
+- تدريب النماذج.
+- التنبؤ.
+- التوصيات.
+- البحث الذكي.
+- الاستدلال.
+- مراقبة أداء النماذج.
+
+لا تسمح بخلط منطق الأعمال مع تفاصيل واجهة المستخدم أو مزودات الذكاء الاصطناعي.
+
+6. قواعد الاتصال بين الوحدات
+
+- استخدم واجهات واضحة للتواصل.
+- تجنب الاستيراد الدائري Circular Imports.
+- تجنب الوصول العشوائي إلى جداول الوحدات الأخرى.
+- استخدم خدمات داخلية محددة.
+- استخدم Events عند الحاجة.
+- استخدم Celery للمهام الخلفية.
+- استخدم Transactions للعمليات التي تتطلب اتساقًا.
+- استخدم Outbox Pattern عندما تتطلب العمليات نشر أحداث موثوقة خارج المعاملة.
+
+يجب أن تكون العمليات الحساسة قابلة للتتبع والتكرار الآمن عند الحاجة.
+
+7. تصميم نظام الذكاء الاصطناعي
+
+أنشئ AI Engine منفصلًا منطقيًا عن الوظائف الأساسية للمتجر.
+
+يجب أن يحتوي على:
+
+- Data Preparation.
+- Feature Engineering.
+- Model Training.
+- Model Evaluation.
+- Model Registry.
+- Model Serving.
+- Prediction Logging.
+- Model Monitoring.
+
+لا تجعل المتجر يعتمد على نجاح نموذج AI حتى يستطيع تنفيذ العمليات التجارية الأساسية.
+
+إذا تعطل نظام التوصيات، يجب أن يستمر عرض المنتجات.
+
+إذا تعطل مساعد التسوق، يجب أن يستمر البحث التقليدي.
+
+إذا تعطل نظام التنبؤ، يجب أن يستمر تحديث المخزون بالطرق التقليدية.
+
+8. تصميم تدفق البيانات
+
+صمم تدفق البيانات بين:
+
+- العميل.
+- واجهة المتجر.
+- API.
+- خدمات الأعمال.
+- قاعدة البيانات.
+- نظام الأحداث.
+- AI Engine.
+- لوحة الإدارة.
+
+يجب توضيح:
+
+- مصدر كل معلومة.
+- مكان تخزينها.
+- كيفية تحديثها.
+- كيفية استخدامها.
+- كيفية حمايتها.
+- كيفية حذفها وفق السياسات.
+- كيفية إعادة بنائها عند الحاجة.
+
+9. تصميم الأداء وقابلية التوسع
+
+راعِ ما يلي:
+
+- Database Indexing.
+- Query Optimization.
+- Pagination.
+- Caching.
+- Connection Pooling.
+- Background Processing.
+- Efficient File Storage.
+- CDN عند الحاجة.
+- Rate Limiting.
+- Horizontal Scaling عند الحاجة.
+
+لا تستخدم Cache دون تحديد مدة صلاحيته وآلية إبطال البيانات القديمة.
+
+لا تستخدم عمليات متزامنة طويلة داخل طلبات HTTP.
+
+لا تحمل كميات ضخمة من البيانات داخل الذاكرة دون مبرر.
+
+10. إدارة الإصدارات والتغييرات
+
+يجب أن يتضمن التصميم:
+
+- Versioned APIs.
+- Database Migration Strategy.
+- Configuration Management.
+- Environment Separation.
+- Backward Compatibility عند الحاجة.
+- Rollback Strategy.
+- Dependency Management.
+
+افصل بين بيئات:
+
+Development.
+Testing.
+Staging.
+Production.
+
+لا تستخدم بيانات الإنتاج في الاختبارات دون ضوابط حماية مناسبة.
+
+11. تصميم المراقبة
+
+يجب تجهيز البنية لدعم:
+
+- Application Logging.
+- Error Monitoring.
+- Performance Metrics.
+- Distributed Tracing عند الحاجة.
+- Database Monitoring.
+- Background Job Monitoring.
+- AI Model Monitoring.
+- Health Checks.
+
+12. الوثائق الهندسية المطلوبة
+
+قبل تنفيذ المشروع، أنشئ الوثائق التالية:
+
+1. System Architecture Document.
+2. Architecture Decision Records (ADR).
+3. Module Dependency Map.
+4. System Context Diagram.
+5. Container Diagram.
+6. Data Flow Diagram.
+7. API Architecture.
+8. AI Integration Architecture.
+9. Deployment Architecture.
+10. Security Architecture.
+
+استخدم Mermaid عند تقديم الرسومات الهندسية.
+
+13. تحليل المخاطر المعمارية
+
+قبل اعتماد التصميم، حلل:
+
+- احتمالات الترابط الشديد.
+- نقاط الفشل المركزية.
+- مخاطر فقدان البيانات.
+- مشاكل التزامن.
+- اختناقات الأداء.
+- مخاطر الاعتماد على خدمات خارجية.
+- صعوبة التوسع.
+- تعقيد الصيانة.
+- مخاطر الاعتماد على نماذج AI.
+
+لكل مشكلة، قدم طريقة للوقاية وخطة للتعامل معها.
+
+14. مخرجات هذه المرحلة
+
+أريد منك تقديم:
+
+1. التصميم المعماري الكامل.
+2. مخطط مكونات النظام.
+3. مخطط تدفق البيانات.
+4. هيكل التطبيقات.
+5. مسؤولية كل وحدة.
+6. طريقة الاتصال بين الوحدات.
+7. تصميم AI Engine.
+8. استراتيجية الأداء والتوسع.
+9. استراتيجية المراقبة.
+10. القرارات المعمارية ومبرراتها.
+11. قائمة المخاطر والحلول.
+
+لا تبدأ كتابة الكود قبل مراجعة واعتماد التصميم.
+
+انتظر موافقتي على هذه المرحلة قبل الانتقال إلى التنفيذ.
