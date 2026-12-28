@@ -12,7 +12,7 @@ import type { FormEvent, ReactNode } from "react";
 import { Alert, EmptyState, ErrorState, LoadingState, StatusBadge } from "@/components/common/ui";
 import { useLocale } from "@/i18n";
 import { formatDateTime, formatMoney } from "@/i18n/format";
-import { adminService, aiService, authService } from "@/services/api";
+import { adminService, aiService, authService, catalogService, marketingService } from "@/services/api";
 import { ApiClientError } from "@/services/http";
 import { authContext, useSessionStore } from "@/store/session";
 import type { AiDraft } from "@/types/api";
@@ -480,12 +480,48 @@ function SystemSection() {
   );
 }
 
+function ProductManagerSection() {
+  const { t } = useLocale();
+  const client = useQueryClient();
+  const products = useQuery({ queryKey: ["admin-products"], queryFn: () => catalogService.products() });
+  const [name, setName] = useState("");
+  const [slug, setSlug] = useState("");
+  const create = useMutation({ mutationFn: () => catalogService.createProduct(authContext(), { name, slug, status: "draft" }), onSuccess: () => { setName(""); setSlug(""); void client.invalidateQueries({ queryKey: ["admin-products"] }); } });
+  return <div className="space-y-6">
+    <Section title={t("admin.products")}>
+      {products.isLoading ? <LoadingState /> : products.isError ? <ForbiddenOrError error={products.error} onRetry={() => void products.refetch()} /> : <div className="grid gap-3 sm:grid-cols-2">{products.data?.map((product) => <div key={product.id} className="rounded-xl border border-slate-200 p-4"><p className="font-bold">{product.name}</p><p className="mt-1 text-xs text-muted" dir="ltr">#{product.id} · {product.status}</p><p className="mt-2 text-sm text-muted">{product.variants.length} variants</p></div>)}{products.data?.length === 0 ? <EmptyState message={t("common.empty")} /> : null}</div>}
+    </Section>
+    <Section title={t("admin.createProduct")}>
+      <form className="grid gap-3 sm:grid-cols-3" onSubmit={(event) => { event.preventDefault(); create.mutate(); }}><input required value={name} onChange={(event) => setName(event.target.value)} placeholder={t("admin.productName")} className="min-h-11 rounded-lg border border-slate-300 px-3 py-2" /><input value={slug} onChange={(event) => setSlug(event.target.value)} placeholder={t("admin.productSlug")} dir="ltr" className="min-h-11 rounded-lg border border-slate-300 px-3 py-2" /><button type="submit" disabled={create.isPending} className="min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{t("admin.createProduct")}</button></form>
+      {create.isError ? <div className="mt-3"><ErrorState error={create.error} /></div> : null}
+    </Section>
+  </div>;
+}
+
+function MarketingSection() {
+  const { t } = useLocale();
+  const client = useQueryClient();
+  const coupons = useQuery({ queryKey: ["admin-coupons"], queryFn: () => marketingService.coupons(authContext()) });
+  const campaigns = useQuery({ queryKey: ["admin-campaigns"], queryFn: () => marketingService.campaigns(authContext()) });
+  const [code, setCode] = useState("");
+  const [discount, setDiscount] = useState("");
+  const [campaignName, setCampaignName] = useState("");
+  const couponCreate = useMutation({ mutationFn: () => marketingService.createCoupon(authContext(), { code, discount_type: "percentage", discount_value: discount, is_active: true }), onSuccess: () => { setCode(""); setDiscount(""); void client.invalidateQueries({ queryKey: ["admin-coupons"] }); } });
+  const campaignCreate = useMutation({ mutationFn: () => marketingService.createCampaign(authContext(), { name: campaignName, channel: "email", subject: campaignName, body: campaignName, status: "draft" }), onSuccess: () => { setCampaignName(""); void client.invalidateQueries({ queryKey: ["admin-campaigns"] }); } });
+  return <div className="grid gap-6 lg:grid-cols-2">
+    <Section title={t("admin.coupons")}><ul className="space-y-2">{coupons.data?.map((coupon) => <li key={coupon.id} className="flex justify-between rounded-lg border border-slate-200 p-3"><span dir="ltr" className="font-bold">{coupon.code}</span><span>{coupon.discount_value} · {coupon.is_active ? t("admin.active") : t("admin.inactive")}</span></li>)}</ul><form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); couponCreate.mutate(); }}><input required value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} placeholder={t("admin.couponCode")} dir="ltr" className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2" /><input required value={discount} onChange={(event) => setDiscount(event.target.value)} placeholder={t("admin.discountValue")} dir="ltr" className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2" /><button type="submit" disabled={couponCreate.isPending} className="min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{t("admin.createCoupon")}</button></form></Section>
+    <Section title={t("admin.campaigns")}><ul className="space-y-2">{campaigns.data?.map((campaign) => <li key={campaign.id} className="rounded-lg border border-slate-200 p-3"><p className="font-bold">{campaign.name}</p><p className="text-sm text-muted" dir="ltr">{campaign.channel} · {campaign.status}</p></li>)}</ul><form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); campaignCreate.mutate(); }}><input required value={campaignName} onChange={(event) => setCampaignName(event.target.value)} placeholder={t("admin.campaignName")} className="min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2" /><button type="submit" disabled={campaignCreate.isPending} className="min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{t("admin.createCampaign")}</button></form></Section>
+  </div>;
+}
+
 const ADMIN_TABS = [
   { id: "health", roles: ["administrator", "finance_manager"] },
   { id: "sales", roles: ["finance_manager", "administrator"] },
   { id: "stock", roles: ["inventory_manager", "administrator", "finance_manager"] },
   { id: "ai", roles: ["administrator", "finance_manager", "product_manager", "support_agent"] },
   { id: "system", roles: ["administrator"] },
+  { id: "products", roles: ["product_manager", "administrator"] },
+  { id: "marketing", roles: ["marketing_manager", "administrator"] },
 ] as const;
 
 type AdminTabId = (typeof ADMIN_TABS)[number]["id"];
@@ -518,7 +554,7 @@ export function AdminPage() {
                   activeTab === tab.id ? "bg-brand text-white" : "border border-slate-300 bg-surface hover:bg-slate-50"
                 }`}
               >
-              {tab.id === "health" ? t("admin.health") : tab.id === "sales" ? t("admin.sales") : tab.id === "stock" ? t("admin.stock") : tab.id === "ai" ? t("admin.decisions") : t("admin.system")}
+              {tab.id === "health" ? t("admin.health") : tab.id === "sales" ? t("admin.sales") : tab.id === "stock" ? t("admin.stock") : tab.id === "ai" ? t("admin.decisions") : tab.id === "system" ? t("admin.system") : tab.id === "products" ? t("admin.products") : t("admin.marketing")}
               </button>
             ))}
           </div>
@@ -528,6 +564,8 @@ export function AdminPage() {
             {activeTab === "stock" ? <StockSection /> : null}
             {activeTab === "ai" ? <AiGovernanceSection /> : null}
             {activeTab === "system" ? <SystemSection /> : null}
+            {activeTab === "products" ? <ProductManagerSection /> : null}
+            {activeTab === "marketing" ? <MarketingSection /> : null}
           </div>
         </>
       )}

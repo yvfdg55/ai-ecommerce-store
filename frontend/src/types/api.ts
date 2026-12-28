@@ -429,6 +429,18 @@ export interface Coupon {
   is_active: boolean;
 }
 
+export interface Campaign {
+  id: number;
+  name: string;
+  channel: string;
+  subject: string;
+  body: string;
+  status: string;
+  scheduled_at: string | null;
+  sent_at: string | null;
+  created_at: string;
+}
+
 export interface SalesSummary {
   days: number;
   revenue: string;

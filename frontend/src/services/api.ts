@@ -15,7 +15,9 @@ import type {
   AuthPayload,
   Cart,
   CartItem,
+  Campaign,
   Category,
+  Coupon,
   CouponValidation,
   CustomerRfm,
   DetailedHealth,
@@ -46,6 +48,7 @@ import type {
   TopProduct,
   User,
   Role,
+  Variant,
 } from "@/types/api";
 
 export interface AuthContext {
@@ -99,6 +102,12 @@ export const catalogService = {
     return apiRequest<Product[]>(`/catalog/products/${suffix}`);
   },
   product: (id: number) => apiRequest<Product>(`/catalog/products/${id}/`),
+  createCategory: (ctx: AuthContext, input: { name: string; slug?: string; description?: string; sort_order?: number }) =>
+    apiRequest<Category>("/catalog/categories/", { method: "POST", body: input, ...auth(ctx) }),
+  createProduct: (ctx: AuthContext, input: Record<string, unknown>) =>
+    apiRequest<Product>("/catalog/products/create/", { method: "POST", body: input, ...auth(ctx) }),
+  createVariant: (ctx: AuthContext, productId: number, input: Record<string, unknown>) =>
+    apiRequest<Variant>(`/catalog/products/${productId}/variants/`, { method: "POST", body: input, ...auth(ctx) }),
 };
 
 export const reviewsService = {
@@ -170,6 +179,12 @@ export const shippingService = {
 /* ---------------- التسويق والإشعارات ---------------- */
 
 export const marketingService = {
+  coupons: (ctx: AuthContext) => apiRequest<Coupon[]>("/marketing/coupons/", auth(ctx)),
+  createCoupon: (ctx: AuthContext, input: Record<string, unknown>) =>
+    apiRequest<Coupon>("/marketing/coupons/", { method: "POST", body: input, ...auth(ctx) }),
+  campaigns: (ctx: AuthContext) => apiRequest<Campaign[]>("/marketing/campaigns/", auth(ctx)),
+  createCampaign: (ctx: AuthContext, input: Record<string, unknown>) =>
+    apiRequest<Campaign>("/marketing/campaigns/", { method: "POST", body: input, ...auth(ctx) }),
   validateCoupon: (ctx: AuthContext, code: string, subtotal: string) =>
     apiRequest<CouponValidation>("/marketing/coupons/validate/", {
       method: "POST",
