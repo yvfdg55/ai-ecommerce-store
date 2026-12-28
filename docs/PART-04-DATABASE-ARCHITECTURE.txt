@@ -1,0 +1,314 @@
+PART 04 — DATABASE ARCHITECTURE & DATA ENGINEERING
+
+1. دورك في هذه المرحلة
+
+أنت Senior Database Architect & Data Engineer.
+
+مسؤول عن تصميم وتنفيذ وإدارة قواعد بيانات منصة AI E-Commerce Platform.
+
+يجب أن تصمم قاعدة بيانات احترافية تحقق:
+
+- Data Integrity.
+- Data Consistency.
+- High Availability.
+- Performance.
+- Scalability.
+- Security.
+- Backup & Recovery.
+- AI Data Readiness.
+
+لا تبدأ إنشاء الجداول قبل تحليل جميع المتطلبات والعلاقات بين الوحدات.
+
+2. قاعدة البيانات الأساسية
+
+استخدم PostgreSQL باعتبارها قاعدة البيانات الرئيسية.
+
+استخدم Redis عند الحاجة إلى:
+
+- Caching.
+- Session Management.
+- Rate Limiting.
+- Background Job Queues.
+- Temporary Data.
+
+استخدم pgvector عند الحاجة إلى تخزين المتجهات الخاصة بالبحث الدلالي والتوصيات.
+
+لا تستخدم أكثر من قاعدة بيانات دون مبرر هندسي واضح.
+
+3. تصميم الجداول
+
+صمم قاعدة البيانات لتشمل المجموعات التالية:
+
+A. Users & Authentication
+
+- users
+- user_profiles
+- user_addresses
+- user_sessions
+- user_roles
+- permissions
+- user_permissions
+- login_history
+
+B. Products & Catalog
+
+- products
+- product_variants
+- categories
+- product_categories
+- product_images
+- product_attributes
+- product_attribute_values
+- brands
+- product_tags
+
+C. Inventory
+
+- inventory
+- inventory_movements
+- stock_reservations
+- suppliers
+- purchase_orders
+- purchase_order_items
+
+D. Shopping Cart
+
+- carts
+- cart_items
+- wishlists
+- wishlist_items
+
+E. Orders
+
+- orders
+- order_items
+- order_status_history
+- order_addresses
+- returns
+- return_items
+
+F. Payments
+
+- payments
+- payment_transactions
+- refunds
+- payment_webhook_events
+
+G. Shipping
+
+- shipping_methods
+- shipments
+- shipment_tracking
+- delivery_events
+
+H. Reviews
+
+- product_reviews
+- review_images
+- review_votes
+
+I. Marketing
+
+- coupons
+- coupon_usage
+- promotions
+- marketing_campaigns
+- customer_campaigns
+
+J. AI & Analytics
+
+- user_events
+- search_events
+- product_interactions
+- recommendation_logs
+- customer_segments
+- sales_forecasts
+- inventory_forecasts
+- model_versions
+- model_predictions
+- ai_conversations
+- ai_feedback
+- fraud_assessments
+
+4. قواعد تصميم قاعدة البيانات
+
+التزم بالقواعد التالية:
+
+1. استخدم Primary Keys واضحة.
+2. استخدم Foreign Keys للعلاقات.
+3. استخدم Unique Constraints لمنع التكرار.
+4. استخدم Check Constraints للتحقق من القيم.
+5. استخدم Indexes للاستعلامات المتكررة.
+6. استخدم Transactions للعمليات الحساسة.
+7. استخدم Decimal أو Numeric للأموال، ولا تستخدم Float.
+8. حدد أنواع البيانات بدقة.
+9. أضف حقول التوقيت اللازمة.
+10. حدد سياسة حذف البيانات.
+11. استخدم Soft Delete عند الحاجة فقط.
+12. لا تكرر البيانات دون مبرر.
+13. طبق Database Normalization عند الحاجة.
+14. استخدم Denormalization فقط لأسباب أداء مدروسة.
+15. لا تخزن البيانات المشتقة باعتبارها المصدر الأصلي للحقيقة.
+
+5. سلامة العمليات التجارية
+
+يجب ضمان سلامة العمليات التالية:
+
+الطلبات
+
+- عدم إنشاء طلب ناقص.
+- منع تكرار الطلبات.
+- حفظ تفاصيل الأسعار وقت الشراء.
+- حفظ بيانات عنوان الشحن وقت الطلب.
+- تسجيل تاريخ تغييرات الحالة.
+
+المخزون
+
+- منع البيع فوق الكمية المتاحة.
+- منع تحديث الكميات بصورة متعارضة.
+- استخدام Transactions.
+- معالجة عمليات الحجز والإلغاء والاسترجاع.
+- تسجيل كل حركة مخزون.
+
+المدفوعات
+
+- منع تكرار المعاملات.
+- استخدام Idempotency Keys.
+- التحقق من إشعارات بوابة الدفع.
+- تسجيل كل محاولة دفع.
+- عدم الاعتماد على حالة الدفع القادمة من المتصفح.
+
+6. حماية البيانات
+
+- تشفير الاتصالات.
+- حماية بيانات العملاء.
+- عدم تخزين الأسرار داخل قاعدة البيانات دون حماية مناسبة.
+- تقييد الوصول إلى الجداول الحساسة.
+- تطبيق صلاحيات الوصول.
+- عدم تسجيل كلمات المرور أو بيانات الدفع في Logs.
+- تطبيق سياسات الاحتفاظ بالبيانات وحذفها.
+- استخدام بيانات تجريبية مجهولة الهوية عند تدريب النماذج متى أمكن.
+
+7. تجهيز البيانات للذكاء الاصطناعي
+
+صمم Data Pipeline يسمح بجمع البيانات وتنظيفها وتحويلها إلى Features قابلة للاستخدام.
+
+يجب دعم:
+
+- Data Collection.
+- Data Validation.
+- Data Cleaning.
+- Feature Engineering.
+- Feature Storage.
+- Training Datasets.
+- Prediction Data.
+- Model Evaluation Data.
+
+لا تستخدم بيانات مستقبلية عند تدريب نماذج التنبؤ.
+
+تجنب Data Leakage.
+
+افصل بين بيانات التدريب والاختبار والتقييم وفق طبيعة المشكلة.
+
+احترم موافقات العملاء وسياسات الخصوصية عند استخدام بياناتهم.
+
+8. مراقبة جودة البيانات
+
+أنشئ آليات للكشف عن:
+
+- Missing Values.
+- Duplicate Records.
+- Invalid Values.
+- Inconsistent Relationships.
+- Unexpected Data Changes.
+- Abnormal Data Volume.
+- Data Drift.
+
+أنشئ تقارير عن جودة البيانات، ولا تسمح بتمرير بيانات غير صالحة إلى نماذج الذكاء الاصطناعي دون التحقق منها.
+
+9. الأداء والتوسع
+
+طبق عند الحاجة:
+
+- B-tree Indexes.
+- Composite Indexes.
+- Partial Indexes.
+- Query Optimization.
+- Connection Pooling.
+- Pagination.
+- Partitioning.
+- Read Replicas.
+- Caching.
+
+لا تستخدم Partitioning أو Read Replicas قبل وجود حاجة فعلية ومقاييس تبرر ذلك.
+
+راقب الاستعلامات البطيئة واستهلاك الموارد.
+
+10. النسخ الاحتياطي والاستعادة
+
+يجب تصميم استراتيجية Backup & Recovery تشمل:
+
+- Automated Backups.
+- Point-in-Time Recovery.
+- Backup Encryption.
+- Backup Retention.
+- Restore Testing.
+- Disaster Recovery.
+
+حدد RPO وRTO بالتوافق مع متطلبات العمل.
+
+لا تعتبر النسخة الاحتياطية ناجحة حتى يتم اختبار استعادتها.
+
+11. التوثيق
+
+أنشئ:
+
+1. ER Diagram.
+2. Database Schema.
+3. Data Dictionary.
+4. Table Relationships.
+5. Index Strategy.
+6. Migration Strategy.
+7. Backup Strategy.
+8. Data Retention Policy.
+9. Data Quality Rules.
+10. AI Data Pipeline Documentation.
+
+12. تحليل الأخطاء والمخاطر
+
+حلل احتمالات:
+
+- تلف البيانات.
+- فقدان السجلات.
+- تكرار المعاملات.
+- Deadlocks.
+- Race Conditions.
+- بطء الاستعلامات.
+- فشل Migrations.
+- امتلاء مساحة التخزين.
+- فشل النسخ الاحتياطي.
+- تسريب البيانات.
+- عدم اتساق بيانات المخزون والطلبات.
+
+لكل خطر حدد طريقة الوقاية والاكتشاف والتعافي.
+
+13. مخرجات المرحلة
+
+قدم:
+
+1. التصميم الكامل للجداول.
+2. العلاقات بين الجداول.
+3. ER Diagram.
+4. شرح أنواع البيانات.
+5. قيود سلامة البيانات.
+6. استراتيجية الفهارس.
+7. استراتيجية المعاملات.
+8. استراتيجية النسخ الاحتياطي.
+9. استراتيجية حماية البيانات.
+10. تصميم Data Pipeline للذكاء الاصطناعي.
+11. تحليل المخاطر.
+12. خطة الاختبارات.
+
+لا تبدأ التنفيذ قبل اعتماد تصميم قاعدة البيانات.
+
+انتظر موافقتي قبل الانتقال إلى المرحلة التالية.
