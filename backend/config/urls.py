@@ -22,7 +22,7 @@ urlpatterns = [
     path("api/v1/inventory/", include("apps.inventory.urls")),
     path("api/v1/cart/", include("apps.cart.urls")),
     path("api/v1/orders/", include("apps.orders.urls")),
-    path("api/v1/payments/", include(_EMPTY)),
+    path("api/v1/payments/", include("apps.payments.urls")),
     path("api/v1/shipping/", include(_EMPTY)),
     path("api/v1/reviews/", include(_EMPTY)),
     path("api/v1/notifications/", include(_EMPTY)),
