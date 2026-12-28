@@ -2,6 +2,7 @@
 
 الأسرار تُقرأ من متغيرات البيئة فقط (SEC-APP-13). لا قيم حقيقية في الكود أبدًا.
 """
+
 from __future__ import annotations
 
 import os
@@ -32,6 +33,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "rest_framework.authtoken",
     "corsheaders",
     "apps.core",
     "apps.accounts",
@@ -142,7 +144,7 @@ X_FRAME_OPTIONS = "DENY"
 
 # CORS: قائمة سماح صريحة فقط (SEC-APP-05)
 CORS_ALLOWED_ORIGINS = [
-	o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()
+    o.strip() for o in os.environ.get("CORS_ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()
 ]
 CORS_ALLOW_CREDENTIALS = True
 
@@ -204,3 +206,5 @@ if _USE_LOCAL_SQLITE:
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
     CELERY_TASK_ALWAYS_EAGER = True
     EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+    # حد معدل سخي للاختبارات المتتالية فقط — حدود الإنتاج (auth 10/min) لا تتغير
+    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["auth"] = "1000/min"

@@ -2,6 +2,7 @@
 
 تُستخدم داخل معاملات العمل الذرية. لا منطق تجاري هنا.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -55,9 +56,7 @@ class IdempotencyConflict(Exception):
     """أُعيد استخدام المفتاح بمحتوى مختلف — يجب رفضه لا تنفيذه."""
 
 
-def get_or_create_idempotent(
-    *, scope: str, key: str, payload: dict[str, Any]
-) -> tuple[IdempotencyKey, bool]:
+def get_or_create_idempotent(*, scope: str, key: str, payload: dict[str, Any]) -> tuple[IdempotencyKey, bool]:
     """احجز مفتاح عدم التكرار. يعيد (سجل، هل هو أول تنفيذ).
 
     عند التكرار بنفس المحتوى يعيد السجل القائم ليقرأ المستدعي النتيجة الأولى.

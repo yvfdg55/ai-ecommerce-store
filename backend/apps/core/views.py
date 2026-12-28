@@ -1,4 +1,5 @@
 """عروض النواة: فحوص صحة منفصلة الحيوية عن الجاهزية."""
+
 from __future__ import annotations
 
 from django.db import connection

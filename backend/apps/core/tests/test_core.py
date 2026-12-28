@@ -1,4 +1,5 @@
 """اختبارات النواة: Outbox، عدم التكرار، التدقيق، نقطة الصحة."""
+
 from __future__ import annotations
 
 import os
@@ -32,9 +33,7 @@ def test_health_endpoint_ready(client: Client):
 
 @pytest.mark.django_db
 def test_outbox_emit_and_dispatch_without_handler():
-    event = emit_outbox(
-        aggregate_type="order", aggregate_id="42", event_type="order.created", payload={"id": 42}
-    )
+    event = emit_outbox(aggregate_type="order", aggregate_id="42", event_type="order.created", payload={"id": 42})
     assert OutboxEvent.objects.count() == 1
     # بلا مستهلك مسجل: لا يُفقد الحدث ولا يُعلَّم منشورًا
     assert dispatch_event(event) is False

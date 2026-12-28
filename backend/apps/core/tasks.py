@@ -1,4 +1,5 @@
 """مهام خلفية للنواة: نشر أحداث Outbox بأمان وإعادة محدودة."""
+
 from __future__ import annotations
 
 import logging
@@ -23,8 +24,9 @@ def publish_outbox_batch(self, limit: int = 100) -> int:
     """
     published = 0
     events = list(
-        OutboxEvent.objects.filter(published_at__isnull=True, attempts__lt=MAX_OUTBOX_ATTEMPTS)
-        .order_by("created_at")[:limit]
+        OutboxEvent.objects.filter(published_at__isnull=True, attempts__lt=MAX_OUTBOX_ATTEMPTS).order_by("created_at")[
+            :limit
+        ]
     )
     for event in events:
         try:

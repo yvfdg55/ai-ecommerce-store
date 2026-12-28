@@ -1,4 +1,5 @@
 """صلاحيات الأدوار الثمانية — فحص خادمي على المسار والكائن معًا."""
+
 from __future__ import annotations
 
 from rest_framework.permissions import BasePermission
@@ -14,8 +15,14 @@ ROLE_FINANCE = "finance_manager"
 ROLE_ADMIN = "administrator"
 
 ALL_ROLES = [
-    ROLE_GUEST, ROLE_CUSTOMER, ROLE_SUPPORT, ROLE_PRODUCT,
-    ROLE_INVENTORY, ROLE_MARKETING, ROLE_FINANCE, ROLE_ADMIN,
+    ROLE_GUEST,
+    ROLE_CUSTOMER,
+    ROLE_SUPPORT,
+    ROLE_PRODUCT,
+    ROLE_INVENTORY,
+    ROLE_MARKETING,
+    ROLE_FINANCE,
+    ROLE_ADMIN,
 ]
 
 
@@ -27,9 +34,7 @@ def user_has_role(user, role: str) -> bool:
         return True
     from apps.accounts.models import UserRole
 
-    return UserRole.objects.filter(
-        user=user, role__code=role, role__is_active=True, is_active=True
-    ).exists()
+    return UserRole.objects.filter(user=user, role__code=role, role__is_active=True, is_active=True).exists()
 
 
 class HasRole(BasePermission):

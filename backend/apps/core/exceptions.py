@@ -1,4 +1,5 @@
 """معالجة أخطاء موحدة: رسائل آمنة للعميل وتفاصيل داخلية في السجلات فقط."""
+
 from __future__ import annotations
 
 import logging

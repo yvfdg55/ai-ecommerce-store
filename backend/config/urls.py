@@ -1,4 +1,5 @@
 """مسارات جذرية — كل API تحت /api/v1/ (Versioned APIs)."""
+
 from django.contrib import admin
 from django.http import JsonResponse
 from django.urls import include, path

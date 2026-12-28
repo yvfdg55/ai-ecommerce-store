@@ -3,6 +3,7 @@
 التصميم: Role(code, is_active) منفصل عن UserRole(user, role, is_active)
 مع قيد فريد جزئي يمنع أكثر من إسناد نشط لنفس الدور.
 """
+
 from __future__ import annotations
 
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
@@ -38,6 +39,11 @@ class User(AbstractBaseUser, PermissionsMixin):
     is_staff = models.BooleanField(default=False)
     date_joined = models.DateTimeField(auto_now_add=True)
     last_login_ip = models.GenericIPAddressField(null=True, blank=True)
+    token_version = models.PositiveIntegerField(default=0)  # يُرفع عند تغيير الدور/كلمة المرور لإبطال الجلسات
+    failed_login_count = models.PositiveIntegerField(default=0)
+    locked_until = models.DateTimeField(null=True, blank=True)
+    email_verified_at = models.DateTimeField(null=True, blank=True)
+    password_changed_at = models.DateTimeField(null=True, blank=True)
 
     objects = UserManager()
 
@@ -71,9 +77,7 @@ class UserRole(TimeStampedModel):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="user_roles")
     role = models.ForeignKey(Role, on_delete=models.CASCADE, related_name="user_roles")
     is_active = models.BooleanField(default=True)
-    granted_by = models.ForeignKey(
-        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="roles_granted"
-    )
+    granted_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="roles_granted")
 
     class Meta:
         constraints = [
@@ -120,3 +124,31 @@ class Address(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"{self.recipient_name} - {self.city}"
+
+
+class RefreshSession(TimeStampedModel):
+    """جلسة تجديد قابلة للإبطال — تُخزن بصمتها فقط لا التوكن نفسه."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="refresh_sessions")
+    token_hash = models.CharField(max_length=64, unique=True, db_index=True)
+    token_version = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True)
+    user_agent = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"session:{self.user_id}"
+
+    @property
+    def is_valid_now(self) -> bool:
+        from django.utils import timezone
+
+        return (
+            self.revoked_at is None
+            and self.expires_at > timezone.now()
+            and self.token_version == self.user.token_version
+        )

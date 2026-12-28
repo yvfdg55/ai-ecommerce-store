@@ -1,4 +1,5 @@
 """إعداد Celery — مهام خلفية فقط خارج مسار HTTP."""
+
 import os
 
 from celery import Celery

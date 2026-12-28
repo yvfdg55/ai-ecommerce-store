@@ -1,4 +1,5 @@
 """نماذج النواة: Outbox، مفاتيح عدم التكرار، سجل التدقيق."""
+
 from __future__ import annotations
 
 import uuid
