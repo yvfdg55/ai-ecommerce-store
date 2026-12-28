@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "apps.marketing",
     "apps.analytics",
     "apps.adminops",
+    "apps.ai_engine",
 ]
 
 MIDDLEWARE = [
