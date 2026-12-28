@@ -27,6 +27,14 @@ export interface User {
   roles: string[];
 }
 
+export interface Role {
+  id: number;
+  code: string;
+  name_ar: string;
+  description: string;
+  is_active: boolean;
+}
+
 export interface AuthPayload {
   access_token: string;
   refresh_token: string;

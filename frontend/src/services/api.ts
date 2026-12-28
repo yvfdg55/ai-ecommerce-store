@@ -45,6 +45,7 @@ import type {
   TokenPair,
   TopProduct,
   User,
+  Role,
 } from "@/types/api";
 
 export interface AuthContext {
@@ -66,6 +67,19 @@ export const authService = {
   listAddresses: (ctx: AuthContext) => apiRequest<Address[]>("/accounts/addresses/", auth(ctx)),
   createAddress: (ctx: AuthContext, input: AddressInput) =>
     apiRequest<Address>("/accounts/addresses/", { method: "POST", body: input, ...auth(ctx) }),
+  adminUsers: (ctx: AuthContext) => apiRequest<User[]>("/accounts/admin/users/", auth(ctx)),
+  adminRoles: (ctx: AuthContext) => apiRequest<Role[]>("/accounts/roles/", auth(ctx)),
+  assignRole: (ctx: AuthContext, userId: number, roleCode: string) =>
+    apiRequest<{ detail: string; role: string }>(`/accounts/admin/users/${userId}/roles/`, {
+      method: "POST",
+      body: { role_code: roleCode },
+      ...auth(ctx),
+    }),
+  revokeRole: (ctx: AuthContext, userId: number, roleCode: string) =>
+    apiRequest<null>(`/accounts/admin/users/${userId}/roles/?role_code=${encodeURIComponent(roleCode)}`, {
+      method: "DELETE",
+      ...auth(ctx),
+    }),
 };
 
 /* ---------------- الكتالوج والبحث ---------------- */

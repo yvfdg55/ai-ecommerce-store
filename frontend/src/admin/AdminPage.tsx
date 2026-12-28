@@ -12,7 +12,7 @@ import type { FormEvent, ReactNode } from "react";
 import { Alert, EmptyState, ErrorState, LoadingState, StatusBadge } from "@/components/common/ui";
 import { useLocale } from "@/i18n";
 import { formatDateTime, formatMoney } from "@/i18n/format";
-import { adminService, aiService } from "@/services/api";
+import { adminService, aiService, authService } from "@/services/api";
 import { ApiClientError } from "@/services/http";
 import { authContext, useSessionStore } from "@/store/session";
 import type { AiDraft } from "@/types/api";
@@ -417,11 +417,75 @@ function AiGovernanceSection() {
   );
 }
 
+function SystemSection() {
+  const { t } = useLocale();
+  const queryClient = useQueryClient();
+  const usersQuery = useQuery({ queryKey: ["admin-users"], queryFn: () => authService.adminUsers(authContext()) });
+  const rolesQuery = useQuery({ queryKey: ["admin-roles"], queryFn: () => authService.adminRoles(authContext()) });
+  const [selectedRole, setSelectedRole] = useState<Record<number, string>>({});
+  const roleMutation = useMutation({
+    mutationFn: ({ userId, roleCode, action }: { userId: number; roleCode: string; action: "assign" | "revoke" }) =>
+      action === "assign"
+        ? authService.assignRole(authContext(), userId, roleCode)
+        : authService.revokeRole(authContext(), userId, roleCode),
+    onSuccess: () => void queryClient.invalidateQueries({ queryKey: ["admin-users"] }),
+  });
+
+  if (usersQuery.isLoading || rolesQuery.isLoading) return <LoadingState />;
+  if (usersQuery.isError) return <ForbiddenOrError error={usersQuery.error} onRetry={() => void usersQuery.refetch()} />;
+  if (rolesQuery.isError) return <ForbiddenOrError error={rolesQuery.error} onRetry={() => void rolesQuery.refetch()} />;
+
+  const roles = rolesQuery.data?.filter((role) => role.is_active) ?? [];
+  return (
+    <div className="space-y-6">
+      <Section title={t("admin.users")}>
+        <div className="space-y-3">
+          {usersQuery.data?.map((account) => {
+            const chosen = selectedRole[account.id] ?? roles[0]?.code ?? "";
+            return (
+              <div key={account.id} className="rounded-xl border border-slate-200 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="font-bold">{account.full_name || account.email}</p>
+                    <p className="text-sm text-muted" dir="ltr">{account.email} · ID {account.id}</p>
+                  </div>
+                  <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${account.is_active ? "bg-green-100 text-success" : "bg-red-100 text-danger"}`}>
+                    {account.is_active ? t("admin.active") : t("admin.inactive")}
+                  </span>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {account.roles.map((role) => (
+                    <span key={role} className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium" dir="ltr">
+                      {role}
+                      <button type="button" disabled={roleMutation.isPending} onClick={() => roleMutation.mutate({ userId: account.id, roleCode: role, action: "revoke" })} className="font-bold text-danger hover:underline" aria-label={`${t("admin.revokeRole")} ${role}`}>×</button>
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap items-end gap-2">
+                  <label className="text-sm font-medium">
+                    {t("admin.roles")}
+                    <select value={chosen} onChange={(event) => setSelectedRole((current) => ({ ...current, [account.id]: event.target.value }))} className="mt-1 block min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2" dir="ltr">
+                      {roles.map((role) => <option key={role.code} value={role.code}>{role.code}</option>)}
+                    </select>
+                  </label>
+                  <button type="button" disabled={roleMutation.isPending || !chosen} onClick={() => roleMutation.mutate({ userId: account.id, roleCode: chosen, action: "assign" })} className="min-h-11 rounded-lg bg-brand px-4 py-2 font-bold text-white hover:bg-brand-dark disabled:opacity-50">{t("admin.assignRole")}</button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {roleMutation.isError ? <div className="mt-3"><ForbiddenOrError error={roleMutation.error} onRetry={() => roleMutation.reset()} /></div> : null}
+      </Section>
+    </div>
+  );
+}
+
 const ADMIN_TABS = [
   { id: "health", roles: ["administrator", "finance_manager"] },
   { id: "sales", roles: ["finance_manager", "administrator"] },
   { id: "stock", roles: ["inventory_manager", "administrator", "finance_manager"] },
   { id: "ai", roles: ["administrator", "finance_manager", "product_manager", "support_agent"] },
+  { id: "system", roles: ["administrator"] },
 ] as const;
 
 type AdminTabId = (typeof ADMIN_TABS)[number]["id"];
@@ -454,7 +518,7 @@ export function AdminPage() {
                   activeTab === tab.id ? "bg-brand text-white" : "border border-slate-300 bg-surface hover:bg-slate-50"
                 }`}
               >
-                {tab.id === "health" ? t("admin.health") : tab.id === "sales" ? t("admin.sales") : tab.id === "stock" ? t("admin.stock") : t("admin.decisions")}
+              {tab.id === "health" ? t("admin.health") : tab.id === "sales" ? t("admin.sales") : tab.id === "stock" ? t("admin.stock") : tab.id === "ai" ? t("admin.decisions") : t("admin.system")}
               </button>
             ))}
           </div>
@@ -463,6 +527,7 @@ export function AdminPage() {
             {activeTab === "sales" ? <SalesSection /> : null}
             {activeTab === "stock" ? <StockSection /> : null}
             {activeTab === "ai" ? <AiGovernanceSection /> : null}
+            {activeTab === "system" ? <SystemSection /> : null}
           </div>
         </>
       )}

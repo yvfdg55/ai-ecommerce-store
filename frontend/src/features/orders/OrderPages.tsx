@@ -10,7 +10,7 @@ import { Link, useParams } from "react-router-dom";
 import { Alert, EmptyState, ErrorState, LoadingState, StatusBadge } from "@/components/common/ui";
 import { useLocale } from "@/i18n";
 import { formatDateTime, formatMoney } from "@/i18n/format";
-import { notificationsService, ordersService, paymentsService, shippingService } from "@/services/api";
+import { authService, notificationsService, ordersService, paymentsService, shippingService } from "@/services/api";
 import { authContext, useSessionStore } from "@/store/session";
 import type { Order } from "@/types/api";
 
@@ -267,6 +267,8 @@ export function AccountPage() {
   const { t, locale } = useLocale();
   const user = useSessionStore((s) => s.user);
   const queryClient = useQueryClient();
+  const ordersQuery = useQuery({ queryKey: ["orders", "account-dashboard"], queryFn: () => ordersService.mine(authContext()) });
+  const addressesQuery = useQuery({ queryKey: ["addresses"], queryFn: () => authService.listAddresses(authContext()) });
   const notificationsQuery = useQuery({
     queryKey: ["notifications"],
     queryFn: () => notificationsService.mine(authContext()),
@@ -280,15 +282,27 @@ export function AccountPage() {
     <section>
       <h1 className="text-2xl font-bold">{t("account.title")}</h1>
       {user ? (
-        <div className="mt-4 rounded-xl border border-slate-200 bg-surface p-5">
-          <p className="font-bold">{user.full_name || user.email}</p>
-          <p className="text-sm text-muted" dir="ltr">{user.email}</p>
-          {user.phone ? <p className="text-sm text-muted" dir="ltr">{user.phone}</p> : null}
-          <p className="mt-2">
-            <Link to="/account/orders" className="font-medium text-brand-dark underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded">
-              {t("orders.title")}
-            </Link>
-          </p>
+        <div className="mt-5 space-y-6">
+          <div className="rounded-2xl bg-gradient-to-br from-brand-dark to-slate-900 p-6 text-white shadow-xl shadow-brand/10">
+            <p className="text-sm text-brand-light">{t("account.dashboard")}</p>
+            <p className="mt-2 text-2xl font-black">{user.full_name || user.email}</p>
+            <p className="mt-1 text-sm text-slate-300" dir="ltr">{user.email}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {user.roles.map((role) => <span key={role} className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold" dir="ltr">{role}</span>)}
+            </div>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><p className="text-sm text-muted">{t("account.ordersCount")}</p><p className="mt-2 text-3xl font-black text-brand-dark">{ordersQuery.data?.length ?? 0}</p></div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><p className="text-sm text-muted">{t("account.addressesCount")}</p><p className="mt-2 text-3xl font-black text-brand-dark">{addressesQuery.data?.length ?? 0}</p></div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><p className="text-sm text-muted">{t("account.activeRoles")}</p><p className="mt-2 text-3xl font-black text-brand-dark">{user.roles.length}</p></div>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="font-bold">{t("account.quickActions")}</h2>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link to="/products" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-4 py-2 font-bold text-white hover:bg-brand-dark">{t("account.shopNow")}</Link>
+              <Link to="/account/orders" className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-4 py-2 font-bold text-ink hover:bg-slate-50">{t("orders.title")}</Link>
+            </div>
+          </div>
         </div>
       ) : null}
 
