@@ -10,7 +10,10 @@ export default tseslint.config(
   {
     files: ["*.js", "vite.config.ts"],
     extends: [js.configs.recommended],
-    languageOptions: { parserOptions: { projectService: false } },
+    languageOptions: {
+      globals: { URL: "readonly" },
+      parserOptions: { projectService: false },
+    },
   },
   {
     files: ["src/**/*.{ts,tsx}"],
