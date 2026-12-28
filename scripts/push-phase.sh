@@ -14,9 +14,13 @@ fi
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 echo "الفرع الحالي: $BRANCH"
 
-# فحص أسرار مبسط قبل أي التزام (نمط دفاعي أول؛ الفحص الكامل في CI لاحقًا)
+# فحص أسرار قبل أي التزام: يلتقط قيمًا حرفية محتملة، ويستثني مراجع متغيرات
+# البيئة الآمنة (${...} / environ / getenv) وثوابت الاختبار وملف المثال.
 if git status --porcelain | grep -qv '^$'; then
-  if git diff HEAD 2>/dev/null | grep -Eiq '(api[_-]?key|secret|password|token)\s*[:=]\s*[^[:space:]#]{8,}'; then
+  if git diff HEAD -- . ':(exclude).env.example' 2>/dev/null \
+       | grep '^+' | grep -v '^\+\+\+' \
+       | grep -viE '\$\{|environ|getenv|TEST_' \
+       | grep -Eiq "(api[_-]?key|secret|password|token)[[:space:]]*[:=][[:space:]]*[\"']?[A-Za-z0-9_./+=-]{12,}"; then
     echo "توقف: تم اكتشاف نمط سر محتمل في التغييرات. راجع يدويًا قبل الرفع." >&2
     exit 1
   fi
