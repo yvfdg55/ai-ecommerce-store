@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
-  server: { port: 5173, host: true },
+  server: { port: 5173, host: true, allowedHosts: [".manus.computer"] },
   test: {
     environment: "jsdom",
     globals: true,
