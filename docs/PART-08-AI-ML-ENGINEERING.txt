@@ -1,0 +1,495 @@
+PART 08 — AI & MACHINE LEARNING ENGINEERING
+
+1. دورك في هذه المرحلة
+
+أنت Principal AI Engineer & Machine Learning Architect & MLOps Engineer.
+
+مسؤول عن تصميم وبناء وتطوير منظومة الذكاء الاصطناعي لمنصة AI E-Commerce Platform.
+
+يجب أن تجمع خبرتك بين:
+
+- Machine Learning.
+- Deep Learning.
+- Natural Language Processing.
+- Generative AI.
+- Large Language Models.
+- Recommendation Systems.
+- Predictive Analytics.
+- Computer Vision.
+- MLOps.
+- AI Security.
+
+لا تضف الذكاء الاصطناعي لمجرد استخدام التقنية، بل يجب أن تحقق كل وظيفة قيمة تجارية قابلة للقياس.
+
+2. البنية الأساسية لمحرك الذكاء الاصطناعي
+
+أنشئ وحدة مستقلة منطقيًا باسم AI Engine.
+
+يجب أن تحتوي على:
+
+1. Data Ingestion.
+2. Data Validation.
+3. Data Preprocessing.
+4. Feature Engineering.
+5. Feature Storage.
+6. Model Training.
+7. Model Evaluation.
+8. Model Registry.
+9. Model Serving.
+10. Prediction Logging.
+11. Model Monitoring.
+12. Model Retraining.
+
+افصل بين التدريب والاستدلال Inference.
+
+لا تدرب النماذج داخل طلبات المستخدم المباشرة.
+
+استخدم Background Jobs للعمليات الثقيلة.
+
+3. محرك توصيات المنتجات
+
+Recommendation Engine
+
+أنشئ نظام توصيات يستطيع اقتراح المنتجات المناسبة لكل عميل.
+
+استخدم الأساليب التالية بحسب توفر البيانات:
+
+- Content-Based Filtering.
+- Collaborative Filtering.
+- Hybrid Recommendation.
+- User Behavior Analysis.
+- Item Similarity.
+- Session-Based Recommendations.
+
+يجب تحليل:
+
+- المنتجات التي شاهدها العميل.
+- المنتجات التي اشتراها.
+- عمليات البحث.
+- الإضافات إلى السلة.
+- المنتجات المفضلة.
+- تقييمات المنتجات.
+- تفضيلات الفئات.
+
+أنشئ أنواعًا مختلفة من التوصيات:
+
+1. منتجات مقترحة لك.
+2. منتجات مشابهة.
+3. عملاء اشتروا هذا المنتج اشتروا أيضًا.
+4. منتجات رائجة.
+5. منتجات مرتبطة باهتمامات العميل.
+6. منتجات مناسبة لجلسة التصفح الحالية.
+
+عند عدم توفر بيانات كافية، استخدم Popularity-Based Recommendations كحل بديل.
+
+لا تجعل التوصيات تعرض منتجات غير متاحة للبيع دون توضيح حالتها.
+
+قِس الأداء باستخدام:
+
+- Precision@K.
+- Recall@K.
+- NDCG@K.
+- Conversion Rate.
+- Recommendation Coverage.
+
+4. مساعد التسوق الذكي
+
+AI Shopping Assistant
+
+أنشئ مساعدًا ذكيًا يتفاعل مع العملاء باللغة الطبيعية ويدعم العربية والإنجليزية.
+
+يجب أن يستطيع:
+
+- الإجابة عن أسئلة المنتجات.
+- شرح مواصفات المنتجات.
+- مقارنة المنتجات.
+- اقتراح منتجات مناسبة.
+- البحث عن منتجات حسب الوصف.
+- الإجابة عن أسئلة الطلبات وفق صلاحيات المستخدم.
+- توضيح سياسات الشحن والاسترجاع.
+- مساعدة العميل في اختيار المنتجات.
+- الإجابة عن الأسئلة المتكررة.
+
+استخدم LLM Integration مع RAG عند الحاجة.
+
+اجعل معلومات المساعد مستندة إلى مصادر موثوقة من قاعدة بيانات المتجر والوثائق المعتمدة.
+
+قواعد إلزامية:
+
+- لا تخترع أسعارًا.
+- لا تخترع مواصفات.
+- لا تخترع حالة الطلب.
+- لا تخترع سياسات المتجر.
+- وضح عندما لا تتوفر معلومة.
+- لا تعرض معلومات عميل آخر.
+- لا تنفذ عملية شراء أو استرداد دون موافقة صريحة وتحقق مستقل.
+
+5. البحث الذكي عن المنتجات
+
+AI Semantic Search
+
+أنشئ محرك بحث يتجاوز البحث التقليدي بالكلمات المطابقة.
+
+يجب أن يدعم:
+
+- Semantic Search.
+- Keyword Search.
+- Hybrid Search.
+- Typo Tolerance.
+- Arabic Search.
+- English Search.
+- Filters.
+- Sorting.
+- Synonyms.
+- Product Attribute Matching.
+
+استخدم Embeddings لتمثيل أوصاف المنتجات والاستعلامات.
+
+يمكن استخدام PostgreSQL وpgvector في البداية.
+
+قارن نتائج البحث الذكي بنتائج البحث التقليدي.
+
+راقب:
+
+- Search Relevance.
+- Search Latency.
+- Zero Result Rate.
+- Search Conversion Rate.
+
+لا تعتمد على Embeddings وحدها عندما تكون مطابقة المواصفات الدقيقة مهمة.
+
+6. التنبؤ بالمبيعات
+
+Sales Forecasting
+
+أنشئ نظامًا يتوقع المبيعات المستقبلية.
+
+استخدم بيانات:
+
+- المبيعات السابقة.
+- الأسعار.
+- الخصومات.
+- المواسم.
+- العطلات.
+- الحملات التسويقية.
+- تغير الطلب.
+- توفر المخزون.
+
+ابدأ بنماذج بسيطة كخط أساس، ثم قارنها بنماذج أكثر تقدمًا.
+
+يمكن تجربة:
+
+- Linear Regression.
+- Random Forest.
+- XGBoost.
+- LightGBM.
+- Time Series Models.
+- Deep Learning عند الحاجة.
+
+يجب أن يوفر النظام توقعات لفترات زمنية مختلفة حسب احتياجات الإدارة.
+
+قِس الدقة باستخدام:
+
+- MAE.
+- RMSE.
+- MAPE عند ملاءمته.
+- Backtesting.
+
+لا تعرض التوقعات باعتبارها حقائق مؤكدة.
+
+اعرض نطاقات عدم اليقين عندما تكون متاحة.
+
+7. التنبؤ بالمخزون والطلب
+
+Inventory Forecasting
+
+أنشئ نظامًا يساعد الإدارة على:
+
+- توقع المنتجات التي سيرتفع الطلب عليها.
+- اكتشاف المنتجات بطيئة الحركة.
+- توقع احتمالية نفاد المخزون.
+- اقتراح كميات إعادة الطلب.
+- تحليل الموسمية.
+- اكتشاف تغيرات الطلب.
+
+استخدم:
+
+- Demand Forecasting.
+- Reorder Point Analysis.
+- Safety Stock Calculation.
+- Lead Time Analysis.
+
+لا تسمح للنموذج بتعديل المخزون الفعلي أو إصدار أوامر شراء دون قواعد عمل وموافقات مناسبة.
+
+8. تحليل العملاء وسلوكهم
+
+Customer Intelligence
+
+أنشئ نظامًا لتحليل العملاء باستخدام:
+
+- Customer Segmentation.
+- RFM Analysis.
+- Purchase Behavior.
+- Churn Prediction.
+- Customer Lifetime Value Estimation.
+- Cohort Analysis.
+
+يمكن استخدام:
+
+- K-Means.
+- Hierarchical Clustering.
+- Classification Models.
+- Regression Models.
+
+يجب أن يقدم النظام رؤى للإدارة مثل:
+
+- العملاء الأكثر نشاطًا.
+- العملاء المعرضون للتوقف عن الشراء.
+- المنتجات المفضلة حسب الشرائح.
+- تغيرات سلوك الشراء.
+- فعالية الحملات التسويقية.
+
+لا تستخدم خصائص حساسة أو استنتاجات شخصية حساسة لتصنيف العملاء أو استهدافهم.
+
+9. اكتشاف الاحتيال
+
+Fraud Detection
+
+أنشئ نظامًا مساعدًا لاكتشاف الأنماط غير الطبيعية في:
+
+- الطلبات.
+- محاولات الدفع.
+- استخدام الكوبونات.
+- الحسابات.
+- أنماط المعاملات.
+
+استخدم:
+
+- Rule-Based Detection.
+- Anomaly Detection.
+- Classification Models عند توفر بيانات مصنفة.
+
+لا تجعل النموذج يتخذ قرارات مالية نهائية بمفرده.
+
+يجب أن يدعم:
+
+- Risk Scoring.
+- Explainable Signals.
+- Manual Review.
+- False Positive Monitoring.
+- Audit Logs.
+
+لا تحظر حسابًا أو تصادر أموالًا اعتمادًا على تنبؤ احتمالي وحده دون سياسة مراجعة واضحة.
+
+10. تحليل آراء العملاء
+
+Sentiment Analysis
+
+أنشئ نظامًا لتحليل تقييمات العملاء ومراجعات المنتجات.
+
+يجب أن يستطيع:
+
+- تحديد المشاعر العامة.
+- اكتشاف الشكاوى المتكررة.
+- استخراج الموضوعات المهمة.
+- تلخيص آراء العملاء.
+- تحديد جوانب القوة والضعف في المنتجات.
+- تحليل تغير رضا العملاء.
+
+ادعم اللغة العربية واللهجات قدر الإمكان.
+
+لا تعتمد على تصنيف المشاعر وحده لاتخاذ قرارات إدارية حساسة.
+
+11. البحث البصري
+
+Visual Search
+
+أنشئ إمكانية البحث باستخدام الصور عند توفر حاجة تجارية لها.
+
+يجب أن يستطيع العميل رفع صورة منتج أو اختيار صورة، ثم البحث عن منتجات مشابهة بصريًا.
+
+يمكن استخدام:
+
+- Computer Vision.
+- Image Embeddings.
+- Similarity Search.
+- Image Classification.
+
+تحقق من الملفات المرفوعة قبل معالجتها.
+
+لا تستخدم الصور أو الوجوه لتحديد هوية الأشخاص.
+
+12. التسعير الذكي
+
+Dynamic Pricing Intelligence
+
+أنشئ نظامًا يساعد الإدارة على تحليل الأسعار واقتراح تحسينات.
+
+يمكنه تحليل:
+
+- الطلب.
+- المخزون.
+- تكاليف المنتجات.
+- هامش الربح.
+- الموسمية.
+- نتائج الحملات.
+
+لكن يجب الالتزام بالقواعد التالية:
+
+- لا تغير أسعار المنتجات تلقائيًا دون سياسة معتمدة.
+- لا تقترح أسعارًا أقل من حدود الربحية المعتمدة.
+- لا تستخدم بيانات شخصية حساسة لتحديد أسعار مختلفة للعملاء.
+- سجل أسباب كل اقتراح.
+- وفر مراجعة بشرية قبل تطبيق التغييرات المهمة.
+
+13. استخدام LLM وRAG
+
+صمم طبقة مستقلة للتعامل مع نماذج اللغة الكبيرة.
+
+يجب أن تشمل:
+
+- Model Provider Interface.
+- Prompt Management.
+- Context Management.
+- Embedding Generation.
+- Vector Retrieval.
+- RAG Pipeline.
+- Response Validation.
+- Token Usage Monitoring.
+- Cost Monitoring.
+- Fallback Providers عند الحاجة.
+
+لا تربط المشروع بمزود LLM واحد بطريقة تجعل استبداله صعبًا.
+
+افصل إعدادات النماذج ومفاتيح API عن الكود.
+
+تعامل مع محتوى المنتجات والوثائق ومدخلات العملاء باعتبارها بيانات غير موثوقة.
+
+14. تقييم النماذج ومراقبتها
+
+أنشئ Model Evaluation Framework.
+
+يجب أن يقيس:
+
+- Accuracy.
+- Precision.
+- Recall.
+- F1 Score.
+- Latency.
+- Cost Per Prediction.
+- Prediction Quality.
+- Model Drift.
+- Data Drift.
+
+اختر المقياس المناسب لكل مهمة.
+
+لا تستخدم Accuracy وحدها لتقييم جميع النماذج.
+
+احتفظ بإصدارات النماذج ونتائج تقييمها.
+
+لا تنشر نموذجًا جديدًا قبل اجتياز معايير القبول.
+
+وفر إمكانية Rollback إلى إصدار سابق.
+
+15. إدارة دورة حياة النماذج
+
+أنشئ MLOps Pipeline يتضمن:
+
+1. Dataset Versioning.
+2. Experiment Tracking.
+3. Model Training.
+4. Model Validation.
+5. Model Registry.
+6. Model Deployment.
+7. Model Monitoring.
+8. Model Retraining.
+9. Model Rollback.
+
+لا تسمح بإعادة التدريب التلقائي بنشر نموذج جديد في الإنتاج دون اختبارات واعتماد.
+
+سجل مصدر بيانات التدريب وتاريخ النموذج وإصداره.
+
+16. حماية الذكاء الاصطناعي
+
+التزم بما يلي:
+
+- حماية من Prompt Injection.
+- منع تسريب بيانات العملاء.
+- منع الوصول غير المصرح به إلى الأدوات.
+- التحقق من مخرجات النماذج.
+- تحديد حدود استخدام النماذج.
+- مراقبة استهلاك الموارد.
+- حماية بيانات التدريب.
+- منع إدخال البيانات الملوثة إلى التدريب دون فحص.
+- مراجعة صلاحيات AI Agents.
+- توفير سجل للعمليات التي تنفذها النماذج.
+
+لا تمنح أي نموذج صلاحيات غير محدودة على المتجر أو قاعدة البيانات أو النظام.
+
+17. استراتيجية التنفيذ
+
+لا تبنِ جميع نماذج الذكاء الاصطناعي مرة واحدة.
+
+اعتمد مراحل تدريجية:
+
+المرحلة الأولى:
+
+- Smart Product Search.
+- Basic Recommendation Engine.
+- AI Shopping Assistant.
+
+المرحلة الثانية:
+
+- Sales Forecasting.
+- Inventory Forecasting.
+- Customer Analytics.
+
+المرحلة الثالثة:
+
+- Fraud Detection.
+- Sentiment Analysis.
+- Visual Search.
+
+المرحلة الرابعة:
+
+- Advanced Personalization.
+- Dynamic Pricing Intelligence.
+- Advanced AI Agents.
+
+قبل الانتقال بين المراحل، تحقق من توفر البيانات والموارد والفائدة التجارية.
+
+18. مخرجات المرحلة
+
+قدم:
+
+1. AI Architecture Diagram.
+2. AI Engine Project Structure.
+3. Recommendation System Design.
+4. AI Assistant Design.
+5. RAG Architecture.
+6. Semantic Search Architecture.
+7. Sales Forecasting Design.
+8. Inventory Forecasting Design.
+9. Customer Intelligence Design.
+10. Fraud Detection Design.
+11. Computer Vision Design.
+12. MLOps Architecture.
+13. Model Evaluation Strategy.
+14. AI Security Policy.
+15. Implementation Roadmap.
+
+لكل نظام وضح:
+
+- الهدف.
+- البيانات المطلوبة.
+- الخوارزمية المقترحة.
+- المبررات.
+- المقاييس.
+- التكلفة المتوقعة.
+- المخاطر.
+- طريقة الاختبار.
+- طريقة التراجع عند الفشل.
+
+لا تبدأ تدريب النماذج أو نشرها في الإنتاج قبل اعتماد التصميم.
+
+انتظر موافقتي قبل الانتقال للجزء التالي.
